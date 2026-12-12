@@ -974,6 +974,105 @@ body{color:#000000}
   }
 }
 
+
+
+/* Mobile overflow + bottom edge refinement (latest override). */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  /* Match the browser's lower edge/overscroll tint to the dock, so no pale strip appears beneath it. */
+  html, body {
+    background-color: #37302A !important;
+    overscroll-behavior-y: none;
+  }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  /* Force the booking form into a single, shrink-safe column on narrow screens. */
+  #bookingForm,
+  #bookingForm .form-grid,
+  #bookingForm .form-grid > .field,
+  #bookingForm .optional-wishes {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #bookingForm .form-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    column-gap: 0 !important;
+    row-gap: 15px !important;
+  }
+  #bookingForm .form-grid > .field,
+  #bookingForm .form-grid > .field.full,
+  #bookingForm .form-grid > .optional-wishes {
+    grid-column: 1 / -1 !important;
+  }
+  #bookingDate {
+    display: block !important;
+    width: 100% !important;
+    inline-size: 100% !important;
+    min-width: 0 !important;
+    min-inline-size: 0 !important;
+    max-width: 100% !important;
+    max-inline-size: 100% !important;
+    box-sizing: border-box !important;
+    padding-inline: 10px !important;
+    font-size: 16px !important;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  #bookingDate::-webkit-date-and-time-value {
+    text-align: left;
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* Fixed dock sits flush on the viewport edge; the dark root background visually joins the lower safe/browser area. */
+  body > .mobile-bottom {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    position: fixed !important;
+    inset-inline: 0 !important;
+    inset-block-end: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    margin: 0 !important;
+    padding: 8px max(9px, env(safe-area-inset-left, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(9px, env(safe-area-inset-right, 0px)) !important;
+    box-sizing: border-box !important;
+    background: #37302A !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(255,255,255,.22) !important;
+    box-shadow: 0 -8px 24px rgba(20,16,13,.18) !important;
+    z-index: 2147483000 !important;
+    transform: none !important;
+    -webkit-transform: none !important;
+  }
+  body > .mobile-bottom a {
+    min-width: 0 !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding-inline: 3px !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+    font-size: clamp(7px, 2.1vw, 9px) !important;
+    line-height: 1.15 !important;
+  }
+  /* Reserve scroll room for the dock without creating an empty strip below it. */
+  .site-footer {
+    padding-bottom: calc(28px + 64px + env(safe-area-inset-bottom, 0px)) !important;
+    margin-bottom: 0 !important;
+  }
+}
+@media (max-width: 380px) {
+  #bookingDate { padding-inline: 7px !important; }
+  body > .mobile-bottom { column-gap: 4px !important; }
+  body > .mobile-bottom a { padding-inline: 1px !important; letter-spacing: .01em !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1064,7 +1163,7 @@ body{color:#000000}
           </div>
           <div class="form-bottom">
             <label class="consent"><input type="checkbox" id="consent" required><span>Согласен(на) на обработку контактных данных для связи по заявке.</span></label>
-            <button class="btn btn-primary form-submit" type="submit">Оставить заявку <span aria-hidden="true">↗</span></button>
+            <button class="btn btn-primary form-submit" type="submit">Оставить заявку</button>
           </div>
           <p class="form-note">Демонстрационный макет: заявка формируется на странице, но ещё не отправляется в систему ресторана.</p>
         </form>
