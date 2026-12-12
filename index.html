@@ -1071,6 +1071,56 @@ body{color:#000000}
   #bookingDate { padding-inline: 7px !important; }
   body > .mobile-bottom { column-gap: 4px !important; }
   body > .mobile-bottom a { padding-inline: 1px !important; letter-spacing: .01em !important; }
+  /* Финальная фиксация нижней панели без отступа под ней */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  html,
+  body {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    overscroll-behavior-y: none;
+  }
+
+  body > nav.mobile-bottom {
+    display: grid !important;
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    inset-block-end: 0 !important;
+
+    width: 100% !important;
+    max-width: none !important;
+    height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+
+    margin: 0 !important;
+    padding: 8px 9px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    box-sizing: border-box !important;
+
+    background: #37302A !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(255,255,255,.22) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 -8px 24px rgba(20,16,13,.18) !important;
+
+    z-index: 2147483647 !important;
+    transform: none !important;
+  }
+
+  body > nav.mobile-bottom a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    margin: 0 !important;
+    padding: 0 3px !important;
+    box-sizing: border-box !important;
+    white-space: nowrap !important;
+  }
+}
 }
 
 </style>
@@ -1184,7 +1234,7 @@ body{color:#000000}
         <div class="eyebrow">До встречи за столом</div>
         <h2>Сначала выберите<br><strong>время для себя.</strong></h2>
         <p>А меню можно посмотреть заранее — чтобы встреча началась ещё до вашего прихода.</p>
-        <a class="btn btn-primary" href="https://zemlyane.rest/menu-photo" target="_blank" rel="noopener">Открыть меню <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="https://zemlyane.rest/menu-photo" target="_blank" rel="noopener">Открыть меню</a>
       </div>
     </div>
   </section>
