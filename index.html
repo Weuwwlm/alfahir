@@ -166,6 +166,103 @@
     .success-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
     .success-actions .btn{min-height:42px;padding:10px 14px;font-size:10px}
 
+    /* Stable, equal date/time controls and consistent preference tiles. */
+    .date-time-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:14px;
+      align-items:stretch;
+      width:100%;
+      max-width:100%;
+      min-width:0;
+    }
+    .date-time-grid > .field{
+      width:100%;
+      max-width:100%;
+      min-width:0;
+      flex:1 1 0;
+    }
+    .date-entry{
+      position:relative;
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 40px;
+      align-items:center;
+      width:100%;
+      max-width:100%;
+      min-width:0;
+      height:50px;
+      overflow:hidden;
+      border:1px solid #dcd5cb;
+      border-radius:1px;
+      background:#fcfbf8;
+      transition:border-color .2s,box-shadow .2s,background .2s;
+    }
+    .date-entry:focus-within{
+      border-color:var(--gold-deep);
+      background:#fff;
+      box-shadow:0 0 0 3px rgba(201,158,86,.12);
+    }
+    .date-display{
+      display:block;
+      width:100%;
+      max-width:100%;
+      min-width:0;
+      height:100%;
+      padding:0 8px;
+      border:0;
+      outline:0;
+      border-radius:0;
+      background:transparent;
+      color:#332c28;
+      font:400 13px/1.3 var(--body);
+      font-variant-numeric:tabular-nums;
+      letter-spacing:.015em;
+    }
+    .date-display::placeholder{color:#a79c91;opacity:1}
+    .date-calendar{display:grid;place-items:center;width:40px;height:100%;color:#7c7066;pointer-events:none}
+    .date-native-picker{
+      position:absolute;
+      z-index:2;
+      top:0;
+      right:0;
+      width:40px;
+      height:100%;
+      margin:0;
+      padding:0;
+      opacity:0;
+      cursor:pointer;
+      border:0;
+    }
+    .date-time-grid .control{width:100%;max-width:100%;min-width:0}
+    .date-time-grid select.control{padding-left:10px;padding-right:28px;font-size:13px}
+    .choice-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-auto-rows:1fr;
+      align-items:stretch;
+      gap:8px;
+      width:100%;
+      max-width:100%;
+      min-width:0;
+    }
+    .choice{display:flex;width:100%;height:100%;max-width:100%;min-width:0}
+    .choice label{
+      display:flex;
+      align-items:center;
+      width:100%;
+      max-width:100%;
+      min-width:0;
+      height:100%;
+      min-height:52px;
+      flex:1 1 auto;
+      box-sizing:border-box;
+      padding:9px 9px;
+      gap:8px;
+      overflow-wrap:anywhere;
+    }
+    .choice label span{display:block;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+    .mobile-actions{display:none}
+
     /* Small information strip */
     .family-section{padding:68px 0;background:#fff}
     .family-card{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:center;background:#f7f3eb}
@@ -273,17 +370,22 @@
       .form-head h3{font-size:28px}
       .form-head p{font-size:12px}
       .form-stack{gap:15px}
-      .date-time-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .date-time-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%;min-width:0}
       .pair-grid{grid-template-columns:minmax(0,1fr);gap:14px}
       .field{gap:6px}
       .field label,.field-label,.choice-area legend{font-size:9px;letter-spacing:.1em}
       .control{height:48px;padding:0 10px;font-size:13px}
-      input[type="date"].control{height:48px;padding:0 5px;font-size:12px;letter-spacing:-.02em}
-      input[type="date"]::-webkit-calendar-picker-indicator{width:13px;padding:0}
+      .date-entry{grid-template-columns:minmax(0,1fr) 36px;height:48px}
+      .date-display{padding:0 7px;font-size:12px;letter-spacing:0}
+      .date-calendar{width:36px}
+      .date-native-picker{width:36px}
+      .date-time-grid .field label{font-size:8.5px;line-height:1.35;letter-spacing:.055em;overflow-wrap:anywhere}
+      .date-time-grid select.control{padding-left:8px;padding-right:24px;font-size:12px}
       .date-time-grid .field-hint{font-size:9px}
-      .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-      .choice label{min-height:42px;padding:8px 7px;gap:7px;font-size:11px}
-      .choice label:before{width:13px;height:13px;flex-basis:13px}
+      .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:7px;width:100%;min-width:0}
+      .choice{width:100%;min-width:0}
+      .choice label{width:100%;height:100%;min-height:52px;padding:8px 7px;gap:7px;font-size:11px;line-height:1.3}
+      .choice label:before{width:13px;height:13px;flex:0 0 13px}
       .family-section{padding:44px 0}
       .family-card img{height:220px}
       .family-copy{padding:23px 20px 26px}
@@ -299,19 +401,20 @@
       .footer-column h3{font-size:18px}
       .doc-links{flex-direction:column;gap:8px;padding:16px 0}
       .copyright{font-size:9px}
-      .mobile-actions{position:fixed;z-index:999;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.25fr 1fr;gap:9px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(43,37,34,.97);backdrop-filter:blur(12px);box-shadow:0 -7px 24px rgba(0,0,0,.16);transition:transform .25s ease}
+      .mobile-actions{position:fixed;z-index:1100;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:9px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:rgba(43,37,34,.98);backdrop-filter:blur(12px);box-shadow:0 -7px 24px rgba(0,0,0,.18);transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+      .mobile-actions .btn{width:100%;min-width:0;min-height:46px;font-size:10px;padding:10px 8px;white-space:normal}
       .mobile-actions .btn-outline{color:#fff;border-color:rgba(255,255,255,.58)}
-      .booking-visible .mobile-actions{transform:translateY(calc(100% + 15px));pointer-events:none}
-      .mobile-actions .btn{min-height:44px;font-size:10px;padding:10px 9px}
-      body{padding-bottom:72px}
+      body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
     }
     @media (max-width:360px){
       .container{width:calc(100% - 22px)}
       .booking-card{padding:18px 12px}
-      .date-time-grid{gap:8px}
-      .field label,.field-label{font-size:8.5px;letter-spacing:.07em}
-      input[type="date"].control{font-size:11px;padding:0 3px}
-      input[type="date"]::-webkit-calendar-picker-indicator{width:12px}
+      .date-time-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+      .date-entry{grid-template-columns:minmax(0,1fr) 33px;height:48px}
+      .date-display{padding:0 5px;font-size:11px}
+      .date-calendar,.date-native-picker{width:33px}
+      .date-time-grid select.control{padding-left:7px;padding-right:21px;font-size:11px}
+      .field label,.field-label{font-size:8.5px;letter-spacing:.055em}
       .control{padding-left:8px;padding-right:8px}
       .choice label{font-size:10px}
       .nav-shell{gap:10px}
@@ -422,8 +525,14 @@
               <div class="form-stack">
                 <div class="date-time-grid">
                   <div class="field">
-                    <label for="visitDate">Дата визита <span class="required">*</span></label>
-                    <input class="control" id="visitDate" name="date" type="date" required>
+                    <label for="visitDateDisplay">Дата визита <span class="required">*</span></label>
+                    <div class="date-entry">
+                      <input class="date-display" id="visitDateDisplay" name="date" type="text" inputmode="numeric" autocomplete="off" placeholder="ДД.ММ.ГГГГ" maxlength="10" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" aria-label="Дата визита, день, месяц, год" required>
+                      <span class="date-calendar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="5" width="17" height="15.5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M7.5 3.5V7M16.5 3.5V7M3.5 9.5H20.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                      </span>
+                      <input class="date-native-picker" id="visitDate" type="date" tabindex="-1" aria-hidden="true" title="Открыть календарь">
+                    </div>
                   </div>
                   <div class="field">
                     <label for="visitTime">Время <span class="required">*</span></label>
@@ -466,10 +575,10 @@
                 <fieldset class="choice-area">
                   <legend>Пожелания к визиту</legend>
                   <div class="choice-grid">
-                    <div class="choice"><input id="wishBirthday" name="wishes" value="Отмечаем день рождения" type="checkbox"><label for="wishBirthday">Отмечаем день рождения</label></div>
-                    <div class="choice"><input id="wishKids" name="wishes" value="Будем с детьми" type="checkbox"><label for="wishKids">Будем с детьми</label></div>
-                    <div class="choice"><input id="wishChair" name="wishes" value="Нужен детский стульчик" type="checkbox"><label for="wishChair">Нужен детский стульчик</label></div>
-                    <div class="choice"><input id="wishTable" name="wishes" value="Есть пожелание по расположению стола" type="checkbox"><label for="wishTable">Пожелание по столику</label></div>
+                    <div class="choice"><input id="wishBirthday" name="wishes" value="Отмечаем день рождения" type="checkbox"><label for="wishBirthday"><span>Отмечаем день рождения</span></label></div>
+                    <div class="choice"><input id="wishKids" name="wishes" value="Будем с детьми" type="checkbox"><label for="wishKids"><span>Будем с детьми</span></label></div>
+                    <div class="choice"><input id="wishChair" name="wishes" value="Нужен детский стульчик" type="checkbox"><label for="wishChair"><span>Нужен детский стульчик</span></label></div>
+                    <div class="choice"><input id="wishTable" name="wishes" value="Есть пожелание по расположению стола" type="checkbox"><label for="wishTable"><span>Пожелание по столику</span></label></div>
                   </div>
                 </fieldset>
 
@@ -633,22 +742,14 @@
         });
       });
 
-      const dateInput = document.getElementById('visitDate');
+      const dateInput = document.getElementById('visitDate'); // Native date picker, kept in ISO format.
+      const dateDisplay = document.getElementById('visitDateDisplay'); // User-facing Russian date.
       const timeSelect = document.getElementById('visitTime');
       const form = document.getElementById('bookingForm');
       const successPanel = document.getElementById('successPanel');
       const summaryEl = document.getElementById('requestSummary');
       const copyButton = document.getElementById('copyRequest');
       const phoneInput = document.getElementById('guestPhone');
-
-      // Hide the fixed mobile quick-actions while the booking form is on screen,
-      // so they never cover the fields or the submit button.
-      if ('IntersectionObserver' in window) {
-        const bookingObserver = new IntersectionObserver(function(entries){
-          document.body.classList.toggle('booking-visible', entries.some(entry => entry.isIntersecting));
-        }, {threshold:0.08});
-        bookingObserver.observe(document.getElementById('book'));
-      }
 
       function samaraParts(){
         const parts = new Intl.DateTimeFormat('en-CA',{
@@ -678,11 +779,54 @@
         }
         if(Array.from(timeSelect.options).some(o => o.value === previous)) timeSelect.value = previous;
       }
+      function formatDateRu(iso){
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return '';
+        const [year,month,day] = iso.split('-');
+        return day + '.' + month + '.' + year;
+      }
+      function parseDateRu(value){
+        const match = (value || '').trim().match(/^(\d{2})\.(\d{2})\.(\d{4})$/);
+        if(!match) return '';
+        const day = Number(match[1]), month = Number(match[2]), year = Number(match[3]);
+        const check = new Date(Date.UTC(year, month - 1, day));
+        if(check.getUTCFullYear() !== year || check.getUTCMonth() !== month - 1 || check.getUTCDate() !== day) return '';
+        return match[3] + '-' + match[2] + '-' + match[1];
+      }
+      function syncDateFromDisplay(){
+        const iso = parseDateRu(dateDisplay.value);
+        if(iso){
+          dateInput.value = iso;
+          dateDisplay.setCustomValidity('');
+        }else{
+          dateInput.value = '';
+          dateDisplay.setCustomValidity(dateDisplay.value ? 'Введите дату в формате ДД.ММ.ГГГГ.' : 'Укажите дату визита.');
+        }
+        buildTimes();
+        return iso;
+      }
       const today = samaraParts().date;
       dateInput.min = today;
       dateInput.value = today;
+      dateDisplay.value = formatDateRu(today);
+      dateDisplay.setCustomValidity('');
       buildTimes();
-      dateInput.addEventListener('change', buildTimes);
+      dateInput.addEventListener('change', function(){
+        dateDisplay.value = formatDateRu(dateInput.value);
+        dateDisplay.setCustomValidity('');
+        buildTimes();
+        successPanel.classList.remove('is-visible');
+      });
+      dateDisplay.addEventListener('input', function(){
+        const digits = dateDisplay.value.replace(/\D/g,'').slice(0,8);
+        let formatted = digits.slice(0,2);
+        if(digits.length > 2) formatted += '.' + digits.slice(2,4);
+        if(digits.length > 4) formatted += '.' + digits.slice(4,8);
+        dateDisplay.value = formatted;
+        syncDateFromDisplay();
+      });
+      dateDisplay.addEventListener('blur', function(){
+        syncDateFromDisplay();
+      });
 
       // Russian telephone mask for convenient mobile entry.
       phoneInput.addEventListener('input', function(){
@@ -708,7 +852,7 @@
         const wishes = checkedWishes();
         const lines = [
           'Заявка на бронирование — Швили, Тольятти',
-          'Дата: ' + data.get('date'),
+          'Дата: ' + (formatDateRu(dateInput.value) || data.get('date')),
           'Время: ' + data.get('time'),
           'Гостей: ' + data.get('guests'),
           'Повод: ' + (data.get('occasion') || 'Не указан'),
