@@ -240,6 +240,75 @@ h1 span:after{content:"";position:absolute;left:0;bottom:1px;height:13px;width:1
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* Mobile quick actions — brand-matched fixed bottom navigation */
+.mobile-actionbar{display:none}
+@media(max-width:760px){
+  .mobile-actionbar{
+    position:fixed;
+    left:50%;
+    bottom:calc(10px + env(safe-area-inset-bottom, 0px));
+    transform:translateX(-50%);
+    z-index:120;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:7px;
+    width:calc(100% - 24px);
+    max-width:460px;
+    padding:7px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:7px;
+    background:rgba(27,27,27,.97);
+    box-shadow:0 8px 28px rgba(0,0,0,.22);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+  }
+  .mobile-actionbar a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:3px;
+    min-width:0;
+    min-height:49px;
+    padding:5px 3px;
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:4px;
+    color:#fff;
+    text-decoration:none;
+    font-family:"Myriad Pro",Arial,sans-serif;
+    font-size:10px;
+    line-height:1.05;
+    font-weight:700;
+    letter-spacing:.045em;
+    text-transform:uppercase;
+    white-space:nowrap;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .18s ease,transform .18s ease,border-color .18s ease;
+  }
+  .mobile-actionbar a:active{transform:scale(.97)}
+  .mobile-actionbar a svg{display:block;width:17px;height:17px;flex:0 0 17px}
+  .mobile-actionbar .mobile-action-book{
+    background:var(--yellow,#efef05);
+    border-color:var(--yellow,#efef05);
+    color:#171717;
+  }
+  .mobile-actionbar .mobile-action-call,
+  .mobile-actionbar .mobile-action-menu{background:rgba(255,255,255,.055)}
+  .mobile-actionbar .mobile-action-call:hover,
+  .mobile-actionbar .mobile-action-menu:hover{background:rgba(255,255,255,.12)}
+  .site-footer{padding-bottom:calc(104px + env(safe-area-inset-bottom, 0px))}
+  .toast{bottom:calc(82px + env(safe-area-inset-bottom, 0px))}
+}
+@media(max-width:360px){
+  .mobile-actionbar{width:calc(100% - 18px);gap:5px;padding:6px}
+  .mobile-actionbar a{min-height:47px;font-size:9px;letter-spacing:.025em}
+  .mobile-actionbar a svg{width:16px;height:16px;flex-basis:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mobile-actionbar a{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -586,5 +655,21 @@ h1 span:after{content:"";position:absolute;left:0;bottom:1px;height:13px;width:1
   document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 })();
 </script>
+
+<nav class="mobile-actionbar" id="mobileActionbar" aria-label="Быстрые действия">
+  <a class="mobile-action-book" href="#booking" aria-label="Перейти к бронированию">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h3M8 16.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>Бронь</span>
+  </a>
+  <a class="mobile-action-call" href="tel:+79879099915" aria-label="Позвонить в ресторан">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.1 3.8 9.5 7.5 8 9.3c1 2.1 2.6 3.7 4.7 4.7l1.8-1.5 3.7 2.4-.7 3.2c-.2.8-1 1.3-1.8 1.2C9.3 18.4 5.6 14.7 4.7 8.3c-.1-.8.4-1.6 1.2-1.8l1.2-2.7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Звонок</span>
+  </a>
+  <a class="mobile-action-menu" href="https://zdraste-schastie.ru/menu.html" target="_blank" rel="noopener" aria-label="Открыть меню ресторана">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4v6a3 3 0 0 0 6 0V4M7 4v16M15 4v16M15 4c3 2 4 5 4 8h-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Меню</span>
+  </a>
+</nav>
+
 </body>
 </html>
