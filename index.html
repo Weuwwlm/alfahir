@@ -103,6 +103,7 @@
     .form-top h3 { margin: 0; color: #111; font-family: var(--display); font-size: 29px; font-weight: 400; line-height: 1.2; }
     .form-top small { padding-top: 7px; color: #999; font-size: 9px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
     .form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 14px; }
+    .field-pair { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 14px; min-width: 0; }
     .field { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
     .field.full { grid-column: 1 / -1; }
     .field label { color: #555; font-size: 9px; font-weight: 700; letter-spacing: .1em; line-height: 1.35; text-transform: uppercase; }
@@ -122,7 +123,6 @@
     .form-foot p { max-width: 240px; margin: 0; color: #777; font-size: 10px; font-weight: 300; line-height: 1.5; }
     .btn-primary, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1px solid var(--red); border-radius: 3px; background: var(--red); color: #fff; font-family: var(--body); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; transition: background .18s ease, transform .18s ease, box-shadow .18s ease; }
     .btn-primary:hover { background: #a9141a; border-color: #a9141a; transform: translateY(-1px); box-shadow: 0 7px 17px rgba(205,24,31,.18); }
-    .btn-primary::after { content: "›"; margin-left: 13px; font-size: 18px; font-weight: 300; line-height: .8; }
     .btn-secondary { border-color: #c9c9c9; background: transparent; color: #333; }
     .btn-secondary:hover { border-color: #111; background: #111; color: #fff; }
     .hidden { display: none !important; }
@@ -225,6 +225,7 @@
       .form-top h3 { font-size: 24px; }
       .form-top small { font-size: 8px; }
       .form-grid { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 9px; row-gap: 12px; }
+      .field-pair { gap: 9px; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
       .field { gap: 5px; }
       .field label { min-height: 21px; font-size: 7px; letter-spacing: .075em; }
       .field input, .field select, .field textarea { min-height: 43px; padding: 10px 9px; font-size: 12px; }
@@ -347,7 +348,6 @@
       border: 1px solid rgba(255,255,255,.65); color: #fff; font-size: 10px; font-weight: 700;
       letter-spacing: .13em; text-transform: uppercase; transition: background .2s ease,border-color .2s ease,transform .2s ease;
     }
-    .hero-cta span { color: #fff; font-size: 17px; line-height: .8; }
     .hero-cta:hover { background: var(--red); border-color: var(--red); transform: translateY(-2px); }
     .breadcrumbs { justify-content: flex-start; margin-top: 40px; font-size: 8px; }
 
@@ -418,6 +418,27 @@
     }
     .field input:focus,.field select:focus,.field textarea:focus {
       border-color: var(--red); background: #fff; box-shadow: 0 0 0 3px rgba(205,24,31,.07);
+    }
+    /* Keep native select controls exactly inside their grid cell (same box as inputs). */
+    .form-grid > .field { width: 100%; min-width: 0; max-width: 100%; }
+    .form-grid > .field > input,
+    .form-grid > .field > select,
+    .form-grid > .field > textarea,
+    .form-grid > .field > .counter { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; }
+    .form-grid > .field > input,
+    .form-grid > .field > select { height: 48px; min-height: 48px; max-height: 48px; }
+    #time {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      height: 48px;
+      min-height: 48px;
+      max-height: 48px;
+      margin: 0;
+      justify-self: stretch;
+      flex: none;
     }
     .counter { border: 1px solid #e6e2de; background: #fbfaf9; }
     .counter button { color: var(--red); }
@@ -495,6 +516,11 @@
       .photo-frame figcaption { left: 16px; bottom: 14px; }
       .photo-frame figcaption strong { font-size: 18px; }
       .footer-inner { gap: 25px; }
+    }
+    @media (max-width: 720px) {
+      .form-grid > .field > input,
+      .form-grid > .field > select { height: 43px; min-height: 43px; max-height: 43px; }
+      #time { height: 43px; min-height: 43px; max-height: 43px; }
     }
     @media (max-width: 480px) {
       .topbar-inner { gap: 7px; }
@@ -575,7 +601,7 @@
         <h1>Бронирование<br>столика</h1>
         <span class="hero-rule" aria-hidden="true"></span>
         <p class="hero-subtitle">Средиземноморская кухня. Свежие морепродукты. Вид на Казанку.</p>
-        <a class="hero-cta" href="#booking">Выбрать дату и время <span aria-hidden="true">↗</span></a>
+        <a class="hero-cta" href="#booking">Выбрать дату и время</a>
         <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="https://porto-kzn.ru/">Главная</a><span>·</span><span>Бронирование</span></nav>
       </div>
     </section>
@@ -608,8 +634,10 @@
                 <div class="form-grid">
                   <div class="field"><label for="date">Дата посещения</label><input id="date" name="date" type="date" required></div>
                   <div class="field"><label for="time">Время</label><select id="time" name="time" required></select></div>
-                  <div class="field"><label for="guests">Количество гостей</label><div class="counter"><button type="button" id="minus" aria-label="Уменьшить количество гостей">−</button><input id="guests" name="guests" type="number" min="1" value="2" inputmode="numeric" required><button type="button" id="plus" aria-label="Увеличить количество гостей">+</button></div></div>
-                  <div class="field"><label for="seating">Пожелание по размещению</label><input id="seating" name="seating" type="text" placeholder="Например, у окна" maxlength="120"></div>
+                  <div class="field-pair field-pair-guests">
+                    <div class="field"><label for="guests">Количество гостей</label><div class="counter"><button type="button" id="minus" aria-label="Уменьшить количество гостей">−</button><input id="guests" name="guests" type="number" min="1" value="2" inputmode="numeric" required><button type="button" id="plus" aria-label="Увеличить количество гостей">+</button></div></div>
+                    <div class="field"><label for="seating">Пожелание по размещению</label><input id="seating" name="seating" type="text" placeholder="Например, у окна" maxlength="120"></div>
+                  </div>
                   <div class="field"><label for="name">Ваше имя</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Имя" maxlength="80" required></div>
                   <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required></div>
                   <div class="field"><label for="email">Электронная почта</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></div>
@@ -677,7 +705,7 @@
         <div><strong>Porto Maltese</strong><span>Ristorante · Kazan</span></div>
       </div>
       <div class="footer-col"><h4>Контакты</h4><p>Казань, ул. Подлужная, 17</p><a href="tel:+78432261255">+7 (843) 226-12-55</a></div>
-      <div class="footer-col"><h4>Время работы</h4><p>Понедельник — воскресенье</p><p>12:00–24:00</p><a href="https://yandex.ru/maps/?text=Казань%20ул.%20Подлужная%2017" target="_blank" rel="noopener">Посмотреть на карте ↗</a></div>
+      <div class="footer-col"><h4>Время работы</h4><p>Понедельник — воскресенье</p><p>12:00–24:00</p><a href="https://yandex.ru/maps/?text=Казань%20ул.%20Подлужная%2017" target="_blank" rel="noopener">Посмотреть на карте</a></div>
     </div>
     <div class="footer-bottom">© PORTO MALTESE · KAZAN</div>
   </footer>
